@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ወዲ ደሱ መሸጣን መግቢ ቤትን | Wedi Desu Fish Market & Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green-main: #1b6b3a;
+      --green-light: #e8f5e9;
+      --yellow-accent: #facc15;
+      --yellow-hover: #eab308;
+      --whatsapp: #16a34a;
+      --telegram: #0284c7;
+      --bg-page: #f4f6f4;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    nav {
+      background-color: var(--green-dark);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      color: var(--yellow-accent);
+      font-weight: 800;
+      font-size: 1.35rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow-accent); }
+
+    .cart-nav-btn {
+      background-color: var(--yellow-accent);
+      color: var(--green-dark);
+      border: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 30px;
+      font-weight: 800;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cart-nav-btn:hover { background-color: var(--yellow-hover); transform: translateY(-1px); }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.3rem;
+      background: rgba(255,255,255,0.12);
+      padding: 0.2rem;
+      border-radius: 20px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--white);
+      border: none;
+      padding: 0.22rem 0.55rem;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--green-dark);
+    }
+
+    .top-header {
+      background-color: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 2.2rem 1rem 1.8rem;
+      border-bottom: 4px solid var(--yellow-accent);
+    }
+
+    .top-header h1 {
+      color: var(--yellow-accent);
+      font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .top-header .subtitle-ti { font-size: clamp(1.15rem, 3vw, 1.55rem); font-weight: 700; margin-top: 0.25rem; }
+    .top-header .subtitle-en { font-family: 'Poppins', sans-serif; color: #dcfce7; font-size: 1rem; margin-top: 0.2rem; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.95) 0%, rgba(27, 107, 58, 0.92) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 3.6rem 1.25rem;
+    }
+
+    .hero h2 { font-size: clamp(1.85rem, 4.5vw, 2.75rem); font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--yellow-accent); font-weight: 600; margin-bottom: 1.8rem; }
+
+    .hero-buttons { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.78rem 1.55rem; border-radius: 50px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-yellow { background-color: var(--yellow-accent); color: var(--green-dark); }
+    .btn-yellow:hover { background-color: var(--yellow-hover); }
+    .btn-outline { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+    .btn-outline:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem; }
+    .section-title {
+      text-align: center; color: var(--green-dark);
+      font-size: clamp(1.65rem, 3.5vw, 2.2rem); font-weight: 800; margin-bottom: 1.8rem;
+    }
+    .section-title::after {
+      content: ''; display: block; width: 75px; height: 4px;
+      background-color: var(--yellow-accent); margin: 0.55rem auto 0; border-radius: 2px;
+    }
+
+    .banner-showcase {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; margin-bottom: 3.5rem; border-top: 5px solid var(--yellow-accent);
+    }
+
+    .banner-img-wrap {
+      width: 100%;
+      background-color: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 240px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .banner-img-wrap img.main-banner {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-fallback {
+      width: 100%;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #14532d 0%, #1b6b3a 100%);
+      color: var(--white);
+      display: none;
+    }
+    .banner-fallback h3 {
+      color: var(--yellow-accent);
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-content { padding: 2rem 1.5rem; text-align: center; }
+    .about-highlight { color: var(--green-dark); font-size: 1.35rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .about-content p { font-size: 1.08rem; max-width: 820px; margin: 0 auto 1.4rem; color: var(--text-dark); }
+
+    .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.65rem; }
+    .badge {
+      background-color: var(--green-light); color: var(--green-dark);
+      padding: 0.45rem 1rem; border-radius: 25px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--green-main);
+      transition: transform 0.25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 0.75rem; }
+    .service-card h3 { color: var(--green-dark); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .service-card p { color: var(--text-muted); font-size: 0.94rem; }
+
+    .menu-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.75rem 1.2rem;
+      border: 2px solid var(--green-main);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      background: var(--white);
+    }
+    .search-box:focus { box-shadow: 0 0 0 3px rgba(27, 107, 58, 0.2); }
+
+    .filter-tabs { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--white); color: var(--green-dark); border: 2px solid var(--green-main);
+      padding: 0.5rem 1.2rem; border-radius: 30px; font-family: inherit; font-weight: 700; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--green-main); color: var(--white); }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem; margin-bottom: 3.5rem;
+    }
+
+    .menu-card {
+      background: var(--white); border-radius: 14px; overflow: hidden;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      border-top: 4px solid var(--green-main); transition: transform 0.25s ease;
+    }
+    .menu-card:hover { transform: translateY(-4px); }
+    .menu-card.hidden { display: none; }
+
+    .menu-img-wrap {
+      position: relative; height: 215px; overflow: hidden;
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .menu-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .menu-card:hover .menu-img-wrap img { transform: scale(1.05); }
+
+    .drink-placeholder {
+      font-size: 4rem;
+      color: var(--white);
+      user-select: none;
+    }
+
+    .category-tag {
+      position: absolute; top: 12px; right: 12px; background-color: var(--green-dark);
+      color: var(--yellow-accent); font-size: 0.8rem; font-weight: 700;
+      padding: 0.25rem 0.7rem; border-radius: 20px; z-index: 2;
+    }
+
+    .menu-body { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .menu-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .menu-title { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); }
+    .menu-price {
+      background-color: #fef9c3;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      white-space: nowrap;
+      border: 1px solid #fde047;
+    }
+    .menu-desc { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+    .add-cart-btn {
+      width: 100%;
+      background-color: var(--green-main);
+      color: var(--white);
+      border: none;
+      padding: 0.58rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .add-cart-btn:hover { background-color: var(--green-dark); transform: translateY(-1px); }
+
+    .order-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .order-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      color: var(--white);
+      transition: opacity 0.2s;
+    }
+    .order-btn:hover { opacity: 0.92; }
+    .btn-wa { background-color: var(--whatsapp); }
+    .btn-tg { background-color: var(--telegram); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .address-card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 2rem 1.5rem; text-align: center; border-bottom: 5px solid var(--yellow-accent);
+    }
+    .address-card h3 { color: var(--green-dark); font-size: 1.25rem; font-weight: 800; margin-bottom: 0.75rem; }
+
+    .contact-items { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .contact-box {
+      background: var(--green-light); padding: 0.78rem 1.15rem; border-radius: 12px;
+      font-size: 0.98rem; font-weight: 700; color: var(--green-dark);
+      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .contact-box:hover { background: #bbf7d0; }
+
+    .map-btn {
+      margin-top: 1.2rem;
+      background-color: var(--green-dark);
+      color: var(--yellow-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+    .map-btn:hover { transform: translateY(-2px); }
+
+    .hours-list { list-style: none; margin-top: 0.8rem; color: var(--text-dark); font-weight: 600; }
+    .hours-list li { padding: 0.45rem 0; border-bottom: 1px dashed #d1d5db; }
+    .hours-list li:last-child { border-bottom: none; }
+
+    .cart-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 500;
+    }
+    .cart-modal.open { display: flex; }
+
+    .cart-drawer {
+      background: var(--white);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.2);
+    }
+
+    .cart-header {
+      background: var(--green-dark);
+      color: var(--yellow-accent);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .close-btn {
+      background: transparent;
+      color: var(--white);
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2.5rem 1rem;
+      font-weight: 600;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .cart-item-info h4 { color: var(--green-dark); font-size: 0.96rem; }
+    .cart-item-info span { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--green-main);
+      background: var(--white);
+      color: var(--green-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      padding: 1rem 1.25rem;
+      border-top: 2px solid #e5e7eb;
+      background: #f9fafb;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 0.9rem;
+    }
+    .cart-send-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .clear-cart-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #dc2626;
+      color: #dc2626;
+      padding: 0.4rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 600;
+      padding: 1rem;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .floating-contact {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 200;
+    }
+    .float-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 50px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s;
+    }
+    .float-btn:hover { transform: scale(1.05); }
+
+    footer {
+      background-color: var(--green-dark); color: #dcfce7; text-align: center; padding: 1.6rem 1rem 4.5rem;
+      margin-top: 1rem;
+    }
+    footer strong { color: var(--yellow-accent); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-brand">🐟 <span data-i18n="brand">ወዲ ደሱ</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about" data-i18n="navAbout">ብዛዕባና</a></li>
+        <li><a href="#services" data-i18n="navServices">ኣገልግሎታትና</a></li>
+        <li><a href="#menu" data-i18n="navMenu">ምናሌ</a></li>
+        <li><a href="#address" data-i18n="navAddress">ኣድራሻ</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('ti', this)">ትግ</button>
+        <button class="lang-btn" onclick="setLang('am', this)">አማ</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      </div>
+      <button class="cart-nav-btn" onclick="toggleCart(true)">
+        🛒 <span data-i18n="cartBtn">ትዕዛዝ</span> (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <header class="top-header">
+    <h1 data-i18n="brand">ወዲ ደሱ</h1>
+    <div class="subtitle-ti" data-i18n="subtitleTi">ማእኸል መፍረይን መሸጥን ዓሳ • መግቢ ቤትን</div>
+    <div class="subtitle-en">Wedi Desu Fish Farm, Market &amp; Restaurant</div>
+  </header>
+
+  <section class="hero">
+    <h2 data-i18n="heroTitle">ዕፊቱ ዝሓለወ ዓሳ</h2>
+    <p data-i18n="heroDesc">ምቁር ጣዕሚ • ፅቡቕ ኣገልግሎት • ካብ መፍረዪና ብቐጥታ ናብ መኣድኹም</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-yellow">🍽️ <span data-i18n="viewMenu">ምናሌ ርኣዩ</span></a>
+      <a href="#services" class="btn btn-outline">🛠️ <span data-i18n="navServices">ኣገልግሎታትና</span></a>
+      <a href="tel:0912769498" class="btn btn-outline">📞 0912 769 498</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="about">
+      <h2 class="section-title" data-i18n="navAbout">ብዛዕባና</h2>
+      <div class="banner-showcase">
+        <div class="banner-img-wrap" onclick="openLightbox('bannerPhoto')">
+          <img
+            id="bannerPhoto"
+            class="main-banner"
+            src="Screenshot%202026-11-29%20115133.jpg"
+            alt="ማእኸል መፍረይን መሸጥን ዓሳ ወዲ ደሱ - ውቕሮ"
+            onerror="handleBannerError(this)"
+          />
+          <div id="bannerFallback" class="banner-fallback">
+            <h3>🐟 ወዲ ደሱ — ማእኸል መፍረይን መሸጥን ዓሳ</h3>
+            <p>ጉድ ባሕሪ - ውቕሮ | ትኩስ ዓሳን ባህላዊ መግብታትን</p>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="about-highlight" data-i18n="aboutHighlight">ማእኸል መፍረይን መሸጥን ዓሳ ወዲ ደሱ</div>
+          <p data-i18n="aboutText">
+            ወዲ ደሱ መሸጣን መግቢ ቤትን ኣብ ጉድ ባሕሪ ከባቢ ውቕሮ ዝርከብ ኮይኑ፣ ካብ ናይ ባዕልና መፍረዪ ዓሳ ዕፊቱ ዝሓለወ ትኩስ ዓሳን ዝተፈላለየ ባህላዊ መግብታትን የቕርብ።
+          </p>
+          <div class="badge-row">
+            <span class="badge">🐟 ማእኸል መፍረይን መሸጥን ዓሳ</span>
+            <span class="badge">🍽️ ዕፊቱ ዝሓለወ ዓሳ</span>
+            <span class="badge">🤝 ፅቡቕ ኣገልግሎት</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title" data-i18n="navServices">ኣገልግሎታትና</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🐟</div>
+          <h3>ማእኸል መፍረዪ ዓሳ</h3>
+          <p>ብዘመናውን ፅሩይን መንገዲ ትኩስ ዓሳ ንኣፍሪን ዕፊቱ ዝሓለወ ምህርቲ ነቕርብ።</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛒</div>
+          <h3>ጅምላን ችርቻሮን መሸጣ</h3>
+          <p>ንመግቢ ቤታት፣ ንነጋዶን ንውልቀ ሰባትን ብዝተመጣጠነ ዋጋ ትኩስ ዓሳ ንሸይጥ።</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍽️</div>
+          <h3>መግቢ ቤት (Restaurant)</h3>
+          <p>ዝተፈላለየ ዓይነት ምግቢ ዓሳ፣ ጥብስን ሰላጣን ብምቁር ጣዕሚ ኣብ ምቹእ ቦታ ነቕርብ።</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎉</div>
+          <h3>ትዕዛዝ ንበዓላትን መድረኻትን</h3>
+          <p>ንመርዓ፣ ንበዓላት፣ ንኣኼባታትን ንስድራቤት ምዝንጋዕን ብብዝሒ ትዕዛዝ ንቕበል።</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title" data-i18n="navMenu">ምናሌ</h2>
+
+      <div class="menu-controls">
+        <input
+          type="text"
+          id="menuSearch"
+          class="search-box"
+          placeholder="🔍 ምግቢ ወይ መስተ ድለ (ለምሳሌ: ኮተሌት፣ ጥብሲ፣ ጁስ)..."
+          onkeyup="applyFilters()"
+        />
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterMenu('all', this)">ኩሉ (All)</button>
+          <button class="tab-btn" onclick="filterMenu('fish', this)">🐟 ዓሳ (Fish)</button>
+          <button class="tab-btn" onclick="filterMenu('meat-salad', this)">🍗 ጥብሲን ሰላጣን</button>
+          <button class="tab-btn" onclick="filterMenu('drinks', this)">🥤 መስተ (Drinks)</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-kotlet')">
+            <img id="img-kotlet" src="kotlet.webp" alt="ዓሳ ኮተሌት" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 ዓሳ ኮተሌት</h3>
+                <span class="menu-price">600 ብር</span>
+              </div>
+              <p class="menu-desc">ብጥንቃቐ ዝተዳለወ ምቁር ዓሳ ኮተሌት።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ዓሳ ኮተሌት', 600)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ዓሳ%20ኮተሌት%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-tibsi')">
+            <img id="img-tibsi" src="tibsi.webp" alt="ዓሳ ጥብሲ" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 ዓሳ ጥብሲ</h3>
+                <span class="menu-price">600 ብር</span>
+              </div>
+              <p class="menu-desc">ዕፊቱ ዝሓለወ ትኩስ ዝተጠበሰ ዓሳ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ዓሳ ጥብሲ', 600)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ዓሳ%20ጥብሲ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-nbur')">
+            <img id="img-nbur" src="nbur.webp" alt="1 kilo ንቡር ዓሳ" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 1 kilo ንቡር ዓሳ</h3>
+                <span class="menu-price">600 ብር</span>
+              </div>
+              <p class="menu-desc">ካብ መፍረዪ ዓሳና ዝቀርብ ፅሩይን ባህላዊን ዓሳ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('1 kilo ንቡር ዓሳ', 600)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%201%20kilo%20ንቡር%20ዓሳ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-dublet')">
+            <img id="img-dublet" src="OIP%20(10).webp" alt="ዓሳ ዱብሌት" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 ዓሳ ዱብሌት</h3>
+                <span class="menu-price">600 ብር</span>
+              </div>
+              <p class="menu-desc">ፍሉይ ጣዕሚ ዘለዎ ዓሳ ዱብሌት።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ዓሳ ዱብሌት', 600)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ዓሳ%20ዱብሌት%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-finger')">
+            <img id="img-finger" src="finger.webp" alt="ዓሳ ፊንገር" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 ዓሳ ፊንገር</h3>
+                <span class="menu-price">600 ብር</span>
+              </div>
+              <p class="menu-desc">ቅርጥም ዝብልን ንምብላዕ ምቹእን ዓሳ ፊንገር።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ዓሳ ፊንገር', 600)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ዓሳ%20ፊንገር%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="fish">
+          <div class="menu-img-wrap" onclick="openLightbox('img-shkla')">
+            <img id="img-shkla" src="shekla-tibs-savory-ethiopian-national-meal-sauted-meat-spices-shekla-tibs-savory-ethiopian-national-meal-326650834.webp" alt="1 kilo ዓሳ ሽኽላ" />
+            <span class="category-tag">ዓሳ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🐟 1 kilo ዓሳ ሽኽላ</h3>
+                <span class="menu-price">1200 ብር</span>
+              </div>
+              <p class="menu-desc">ኣብ ሸኽላ ብውዑዩን ብጥዑም ቅመምን ዝቀርብ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('1 kilo ዓሳ ሽኽላ', 1200)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%201%20kilo%20ዓሳ%20ሽኽላ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="meat-salad">
+          <div class="menu-img-wrap" onclick="openLightbox('img-selata')">
+            <img id="img-selata" src="selata.webp" alt="ሰላጣ" />
+            <span class="category-tag">ሰላጣ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🥗 ሰላጣ</h3>
+                <span class="menu-price">120 ብር</span>
+              </div>
+              <p class="menu-desc">ምስ ጥብስን ኢንጀራን ዝቀርብ ትኩስ ሰላጣ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ሰላጣ', 120)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ሰላጣ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="meat-salad">
+          <div class="menu-img-wrap" onclick="openLightbox('img-derho')">
+            <img id="img-derho" src="derho.webp" alt="ደርሆ ጥብሲ" />
+            <span class="category-tag">ጥብሲ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🍗 ደርሆ ጥብሲ</h3>
+                <span class="menu-price">1800 ብር</span>
+              </div>
+              <p class="menu-desc">ብምቁር ኣሰራርሓ ዝተጠበሰ ደርሆ ጥብሲ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ደርሆ ጥብሲ', 1800)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ደርሆ%20ጥብሲ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="meat-salad">
+          <div class="menu-img-wrap" onclick="openLightbox('img-fiyel')">
+            <img id="img-fiyel" src="fiyel.webp" alt="ፍየል ጥብሲ" />
+            <span class="category-tag">ጥብሲ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🥩 ፍየል ጥብሲ</h3>
+                <span class="menu-price">400 ብር</span>
+              </div>
+              <p class="menu-desc">ምስ ኢንጀራን ሰላጣን ዝቀርብ ፍየል ጥብሲ።</p>
+            </div>
+            <div>
+              <button class="add-cart-btn" onclick="addToCart('ፍየል ጥብሲ', 400)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+              <div class="order-actions">
+                <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ፍየል%20ጥብሲ%20ክእዝዝ%20ደልየ%20ኣለኹ።" target="_blank" class="order-btn btn-wa">💬 WhatsApp</a>
+                <a href="https://t.me/+251912769498" target="_blank" class="order-btn btn-tg">✈️ Telegram</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-img-wrap">
+            <div class="drink-placeholder">🥤</div>
+            <span class="category-tag">መስተ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">🥤 ለስላሳ መስተ</h3>
+                <span class="menu-price">50 ብር</span>
+              </div>
+              <p class="menu-desc">ዝሑል ኮካ፣ ፋንታ፣ ስፕራይት እና ሚሪንዳ።</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart('ለስላሳ መስተ', 50)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-img-wrap">
+            <div class="drink-placeholder">💧</div>
+            <span class="category-tag">መስተ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">💧 ማይ (Water)</h3>
+                <span class="menu-price">30 ብር</span>
+              </div>
+              <p class="menu-desc">ፅሩይ ዝሑል ናይ ፕላስቲክ ማይ።</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart('ማይ (Water)', 30)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-img-wrap">
+            <div class="drink-placeholder">☕</div>
+            <span class="category-tag">መስተ</span>
+          </div>
+          <div class="menu-body">
+            <div>
+              <div class="menu-header-row">
+                <h3 class="menu-title">☕ ቡና / ሻይ</h3>
+                <span class="menu-price">35 ብር</span>
+              </div>
+              <p class="menu-desc">ውዑይን ጥዑምን ባህላዊ ቡናን ሻይን።</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart('ቡና / ሻይ', 35)">🛒 ናብ ትዕዛዝ ወስኽ</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="address">
+      <h2 class="section-title" data-i18n="addressTitle">ኣድራሻን ሰዓት ስራሕን</h2>
+      <div class="info-grid">
+        <div class="address-card">
+          <h3>📍 ኣድራሻና</h3>
+          <p style="color: var(--text-muted); font-size: 1.02rem;">
+            ንምእዛዝ ይኹን ንዝበለፀ ሓበሬታ ብኣካል ምፁ ወይ ብስልኪ፣ WhatsApp እና Telegram ደውሉልና፦
+          </p>
+          <div class="contact-items">
+            <div class="contact-box">📍 ጉድ ባሕሪ - ውቕሮ</div>
+            <a href="tel:0912769498" class="contact-box">📞 0912 769 498</a>
+            <a href="tel:0948572717" class="contact-box">📞 0948 572 717</a>
+            <a href="tel:0978645283" class="contact-box">📞 0978 645 283</a>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Wukro+Tigray+Ethiopia" target="_blank" class="map-btn">
+            🗺️ <span data-i18n="openMap">ኣብ Google Maps ክፈት</span>
+          </a>
+        </div>
+
+        <div class="address-card">
+          <h3>⏰ ሰዓት ስራሕ</h3>
+          <ul class="hours-list">
+            <li>ሰኒ - ዓርቢ: ካብ ንጉሆ 2:00 - ምሸት 3:00</li>
+            <li>ቀዳምን ሰንበትን: ካብ ንጉሆ 2:00 - ምሸት 3:30</li>
+            <li>ትዕዛዝ ዓሳ (ጅምላን ችርቻሮን): ኩሉ መዓልቲ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartModal" class="cart-modal" onclick="if(event.target===this) toggleCart(false)">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <span>🛒 <span data-i18n="cartTitle">ናይ ትዕዛዝ ዝርዝር</span></span>
+        <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items">
+        <div class="cart-empty">ትዕዛዝ የለን። ምግቢ ምረፁ።</div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span data-i18n="totalLabel">ጠቅላላ ዋጋ:</span>
+          <span id="cartTotal">0 ብር</span>
+        </div>
+        <div class="cart-send-group">
+          <a id="sendWaCart" href="#" target="_blank" class="order-btn btn-wa" onclick="return sendCartOrder('wa')">💬 ብWhatsApp ልኣኽ</a>
+          <a id="sendTgCart" href="#" target="_blank" class="order-btn btn-tg" onclick="return sendCartOrder('tg')">✈️ ብTelegram ልኣኽ</a>
+        </div>
+        <button class="clear-cart-btn" onclick="clearCart()">🗑️ ኩሉ ኣፅሪ (Clear)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <div class="floating-contact">
+    <a href="https://wa.me/251912769498?text=ሰላም%20ወዲ%20ደሱ፣%20ሓበሬታ%20ወይ%20ትዕዛዝ%20ደልየ%20ኣለኹ።" target="_blank" class="float-btn btn-wa">💬 WhatsApp</a>
+    <a href="https://t.me/+251912769498" target="_blank" class="float-btn btn-tg">✈️ Telegram</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>ወዲ ደሱ ማእኸል መፍረይን መሸጥን ዓሳ • መግቢ ቤትን</strong> • ጉድ ባሕሪ - ውቕሮ</p>
+  </footer>
+
+  <script>
+    function handleBannerError(img) {
+      const altPaths = [
+        'Screenshot%202026-11-29%20115133.png',
+        'Screenshot 2026-11-29 115133.jpg',
+        'banner.jpg'
+      ];
+      const tried = parseInt(img.dataset.tried || '0', 10);
+      if (tried < altPaths.length) {
+        img.dataset.tried = tried + 1;
+        img.src = altPaths[tried];
+      } else {
+        img.style.display = 'none';
+        document.getElementById('bannerFallback').style.display = 'block';
+      }
+    }
+
+    let activeCategory = 'all';
+    function filterMenu(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+    function applyFilters() {
+      const query = document.getElementById('menuSearch').value.toLowerCase().trim();
+      document.querySelectorAll('.menu-card').forEach(card => {
+        const matchesCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const title = card.querySelector('.menu-title').innerText.toLowerCase();
+        const desc = card.querySelector('.menu-desc').innerText.toLowerCase();
+        const matchesSearch = title.includes(query) || desc.includes(query);
+        card.classList.toggle('hidden', !(matchesCat && matchesSearch));
+      });
+    }
+
+    function openLightbox(imgId) {
+      const img = document.getElementById(imgId);
+      if (!img || img.style.display === 'none') return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    let cart = JSON.parse(localStorage.getItem('wediDesuCart') || '[]');
+
+    function saveCart() {
+      localStorage.setItem('wediDesuCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      saveCart();
+      toggleCart(true);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartModal').classList.toggle('open', open);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      countEl.innerText = totalQty;
+      totalEl.innerText = totalPrice + ' ብር';
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="cart-empty">ትዕዛዝ የለን። ምግቢ ምረፁ።</div>';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${item.price} ብር × ${item.qty} = ${item.price * item.qty} ብር</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendCartOrder(platform) {
+      if (cart.length === 0) {
+        alert('በመጀመሪያ ምግቢ ናብ ትዕዛዝ ወስኹ!');
+        return false;
+      }
+      let msg = 'ሰላም ወዲ ደሱ፣ እዞም ዝስዕቡ ምግብታት ክእዝዝ ደልየ ኣለኹ፦\n';
+      let total = 0;
+      cart.forEach(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        msg += `- ${item.name} × ${item.qty} = ${sub} ብር\n`;
+      });
+      msg += `\nጠቅላላ ዋጋ: ${total} ብር`;
+
+      const encoded = encodeURIComponent(msg);
+      if (platform === 'wa') {
+        document.getElementById('sendWaCart').href = 'https://wa.me/251912769498?text=' + encoded;
+      } else {
+        document.getElementById('sendTgCart').href = 'https://t.me/+251912769498?text=' + encoded;
+      }
+      return true;
+    }
+
+    const translations = {
+      ti: {
+        brand: 'ወዲ ደሱ', navAbout: 'ብዛዕባና', navServices: 'ኣገልግሎታትና', navMenu: 'ምናሌ', navAddress: 'ኣድራሻ',
+        cartBtn: 'ትዕዛዝ', subtitleTi: 'ማእኸል መፍረይን መሸጥን ዓሳ • መግቢ ቤትን', heroTitle: 'ዕፊቱ ዝሓለወ ዓሳ',
+        heroDesc: 'ምቁር ጣዕሚ • ፅቡቕ ኣገልግሎት • ካብ መፍረዪና ብቐጥታ ናብ መኣድኹም', viewMenu: 'ምናሌ ርኣዩ',
+        aboutHighlight: 'ማእኸል መፍረይን መሸጥን ዓሳ ወዲ ደሱ',
+        aboutText: 'ወዲ ደሱ መሸጣን መግቢ ቤትን ኣብ ጉድ ባሕሪ ከባቢ ውቕሮ ዝርከብ ኮይኑ፣ ካብ ናይ ባዕልና መፍረዪ ዓሳ ዕፊቱ ዝሓለወ ትኩስ ዓሳን ዝተፈላለየ ባህላዊ መግብታትን የቕርብ።',
+        addressTitle: 'ኣድራሻን ሰዓት ስራሕን', openMap: 'ኣብ Google Maps ክፈት', cartTitle: 'ናይ ትዕዛዝ ዝርዝር', totalLabel: 'ጠቅላላ ዋጋ:'
+      },
+      am: {
+        brand: 'ወዲ ደሱ', navAbout: 'ስለ እኛ', navServices: 'አገልግሎቶቻችን', navMenu: 'ምናሌ', navAddress: 'አድራሻ',
+        cartBtn: 'ትዕዛዝ', subtitleTi: 'የዓሳ ማርቢያና መሸጫ ማዕከል • ምግብ ቤት', heroTitle: 'ትኩስና ጥራት ያለው ዓሳ',
+        heroDesc: 'ጣፋጭ ጣዕም • ጥሩ አገልግሎት • ከማርቢያችን በቀጥታ ወደ ማዕድዎ', viewMenu: 'ምናሌ ይመልከቱ',
+        aboutHighlight: 'ወዲ ደሱ የዓሳ ማርቢያና መሸጫ ማዕከል',
+        aboutText: 'ወዲ ደሱ መሸጫና ምግብ ቤት በጉድ ባሕሪ ውቕሮ የሚገኝ ሲሆን ከራሳችን ማርቢያ ትኩስ ዓሳና የተለያዩ ባህላዊ ምግቦችን ያቀርባል።',
+        addressTitle: 'አድራሻ እና የስራ ሰዓት', openMap: 'በGoogle Maps ክፈት', cartTitle: 'የትዕዛዝ ዝርዝር', totalLabel: 'ጠቅላላ ዋጋ:'
+      },
+      en: {
+        brand: 'Wedi Desu', navAbout: 'About', navServices: 'Services', navMenu: 'Menu', navAddress: 'Address',
+        cartBtn: 'Order', subtitleTi: 'Fish Farm, Market & Restaurant', heroTitle: 'Fresh & Quality Fish',
+        heroDesc: 'Delicious Taste • Great Service • Fresh from our farm to your table', viewMenu: 'View Menu',
+        aboutHighlight: 'Wedi Desu Fish Farm & Market',
+        aboutText: 'Located at Gud Bahri near Wukro, Wedi Desu Fish Market & Restaurant serves fresh farm-raised fish and traditional dishes.',
+        addressTitle: 'Address & Opening Hours', openMap: 'Open in Google Maps', cartTitle: 'Order List', totalLabel: 'Total:'
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
